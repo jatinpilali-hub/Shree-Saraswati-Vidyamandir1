@@ -1,0 +1,100 @@
+<!-- Add Notice Button -->
+<div class="d-flex justify-content-end mb-3">
+  <button
+    class="btn bg-primary btn-sm text-white"
+    data-bs-toggle="modal"
+    data-bs-target="#noticeModal"
+    (click)="openAdd()"
+  >
+    <i class="fa fa-plus"></i> Add Notice
+  </button>
+</div>
+
+<!-- Notices Table -->
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Sr.No</th>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Description</th> <!-- Added description column -->
+      <th>Published Date</th>
+      <th class="text-end">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (notice of notices; track $index) {
+      <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ notice.title }}</td>
+        <td>{{ notice.category }}</td>
+        <td>
+          {{ notice.description | slice:0:50 }}
+          {{ notice.description?.length > 50 ? '...' : '' }}
+        </td>
+        <td>{{ notice.date ? (notice.date | date:'mediumDate') : (notice.createdAt | date:'mediumDate') }}</td>
+        <td class="text-end">
+          <i class="fa fa-eye text-primary me-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#noticeModal" (click)="openView(notice)"></i>
+          <i class="fa fa-pencil text-success me-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#noticeModal" (click)="openEdit(notice)"></i>
+          <i class="fa fa-trash text-danger cursor-pointer" (click)="deleteNotice(notice)"></i>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<!-- Notice Modal -->
+<div class="modal fade" id="noticeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isView ? 'Notice Details' : (isEdit ? 'Edit Notice' : 'Add Notice') }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <form>
+          <div class="row">
+            <!-- Left Side -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Title *</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedNotice.title" name="title" [readonly]="isView" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category *</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedNotice.category" name="category" [readonly]="isView" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" [(ngModel)]="selectedNotice.date" name="date" [readonly]="isView" />
+              </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-md-6">
+              <div class="mb-3 h-100 d-flex flex-column">
+                <label class="form-label">Description</label>
+                <textarea class="form-control flex-grow-1" rows="10" [(ngModel)]="selectedNotice.description" name="description" [readonly]="isView"></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button *ngIf="!isView" type="button" class="btn btn-primary btn-sm" (click)="saveNotice()" data-bs-dismiss="modal">
+          {{ isEdit ? 'Update Notice' : 'Submit Notice' }}
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

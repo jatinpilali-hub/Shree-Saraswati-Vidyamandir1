@@ -1,0 +1,114 @@
+<!-- Add Button -->
+<div class="d-flex justify-content-end mb-3">
+  <button
+    class="btn btn-primary btn-sm text-white"
+    data-bs-toggle="modal"
+    data-bs-target="#eventModal"
+    (click)="openAdd()"
+  >
+    <i class="fa fa-plus me-1"></i> Add Event
+  </button>
+</div>
+
+<!-- Events Table -->
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Sr.No</th>
+      <th>Title</th>
+      <th>Short Desc</th>
+      <th>Date</th>
+      
+      <th>Location</th>
+      <th>Description</th>
+      <th>Published Date</th>
+      <th class="text-end">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (event of events; track $index) {
+      <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ event.title }}</td>
+        <td>{{ event.shortDescription | slice: 0:20 }}{{ event.shortDescription?.length > 20 ? '...' : '' }}</td>
+        <td>{{ event.date }}</td>
+        
+        <td>{{ event.location }}</td>
+        <td>{{ event.description | slice: 0:30 }}{{ event.description?.length > 30 ? '...' : '' }}</td>
+        <td>{{ event.createdAt | date:'mediumDate' }}</td>
+        <td class="text-end">
+          <i class="fa fa-eye text-primary me-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#eventModal" (click)="openView(event)"></i>
+          <i class="fa fa-pencil text-success me-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#eventModal" (click)="openEdit(event)"></i>
+          <i class="fa fa-trash text-danger cursor-pointer" (click)="deleteEvent(event)"></i>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<!-- Event Modal -->
+<div class="modal fade" id="eventModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isView ? 'Event Details' : (isEdit ? 'Edit Event' : 'Add Event') }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <form>
+          <div class="row">
+
+            <!-- Left Side -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Event Title *</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedEvent.title" name="title" [readonly]="isView" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Short Description *</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedEvent.shortDescription" name="shortDescription" [readonly]="isView" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Event Date *</label>
+                <input type="date" class="form-control" [(ngModel)]="selectedEvent.date" name="date" [readonly]="isView" required />
+              </div>
+
+             
+
+              <div class="mb-3">
+                <label class="form-label">Location *</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedEvent.location" name="location" [readonly]="isView" required />
+              </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label">Event Description</label>
+                <textarea class="form-control" rows="9" [(ngModel)]="selectedEvent.description" name="description" [readonly]="isView"></textarea>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button *ngIf="!isView" type="button" class="btn btn-primary btn-sm" (click)="saveEvent()" data-bs-dismiss="modal">
+          {{ isEdit ? 'Update Event' : 'Submit Event' }}
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

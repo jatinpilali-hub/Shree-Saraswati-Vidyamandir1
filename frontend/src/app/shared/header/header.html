@@ -1,0 +1,95 @@
+<nav class="navbar navbar-expand-sm navbar-dark background">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand" routerLink="/">
+      <h4 class="mb-0">Shree Saraswati Vidyamandir</h4>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <!-- Always Visible -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+
+        <!-- Dashboard ALWAYS Visible -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/dashboard">Dashboard</a>
+        </li>
+
+        <!-- Protected Pages (Only when logged in) -->
+        @if (isLoggedIn()) {
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admission">Admission</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/notices">Notices</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/events">Events</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/gallery">Gallery</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/teachers">Teachers</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/contact-us">Contact</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/about-us">About</a>
+          </li>
+
+        }
+
+        <!-- Public Legal Pages (Always Visible) -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/privacy-policy">Privacy Policy</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/disclaimer">Disclaimer</a>
+        </li>
+
+        <!-- Auth Buttons -->
+        @if (!isLoggedIn()) {
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login">Login</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/signup">Signup</a>
+          </li>
+
+        }
+
+        @if (isLoggedIn()) {
+
+          <li class="nav-item">
+            <a class="nav-link text-danger" style="cursor:pointer;" (click)="logOut()">
+              Logout
+            </a>
+          </li>
+
+        }
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

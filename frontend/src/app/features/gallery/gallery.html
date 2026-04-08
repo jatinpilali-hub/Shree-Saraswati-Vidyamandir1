@@ -1,0 +1,53 @@
+<div class="container text py-5">
+  <h2 class="fs-2 text-center text-decoration-underline mb-4">Gallery</h2>
+  <p class="fs-5 text-center mb-4">
+    Explore the vibrant moments captured at Shree Saraswati Vidyamandir, Killa-Pardi, 
+    showcasing our students' achievements, events, and the spirit of our community.
+  </p>
+  <div class="row g-4">
+    <!-- Gallery Item 1 -->
+     @for(gallery of galleries; track gallery._id){
+      @for(image of gallery.images; track $index){
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card shadow-lg h-100 border-0">
+        <div class="ratio ratio-4x3">
+          <img
+            [src]="sanitizerUrl(image)"
+            class="img-fluid rounded-top object-fit-cover"
+            alt="Annual Day"
+          />
+        </div>
+        <div class="card-body text-center">
+          <h6 class="card-title mb-1">{{gallery.title}}</h6>
+          <p class="card-text small text-muted">{{gallery.date | date}}</p>
+        </div>
+      </div>
+    </div>
+  }
+  }
+    <!-- Add more gallery items as needed -->
+  </div>
+  <div class="container mt-4">
+    <div
+      class="alert alert-info border-start border-4 border-primary shadow-sm"
+    >
+      <h5 class="mb-3">📢 Note to Parents and Students:</h5>
+      <ul class="mb-2">
+        <li>
+          All images published here are approved by the school management.
+        </li>
+        <li>
+          If you wish to request the removal of any photo, kindly contact the
+          school office with valid details.
+        </li>
+        <li>
+          Sharing these images on social media should always reflect positively
+          on the school and its values.
+        </li>
+      </ul>
+      <p class="mb-0">
+        We hope you enjoy browsing through these cherished moments!
+      </p>
+    </div>
+  </div>
+</div>

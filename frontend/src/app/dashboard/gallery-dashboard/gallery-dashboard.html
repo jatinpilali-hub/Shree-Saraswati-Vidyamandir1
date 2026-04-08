@@ -1,0 +1,166 @@
+<!-- ===================== -->
+<!-- ADD GALLERY BUTTON -->
+<!-- ===================== -->
+<div class="d-flex justify-content-end mb-3">
+  <button
+    class="btn btn-primary btn-sm text-white"
+    data-bs-toggle="modal"
+    data-bs-target="#myModal"
+    (click)="resetForm()"
+  >
+    <i class="fa fa-plus"></i>
+    Add Gallery Event
+  </button>
+</div>
+
+<!-- ===================== -->
+<!-- GALLERY TABLE -->
+<!-- ===================== -->
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Title</th>
+      <th>Event Date</th>
+      <th>Photos</th>
+      <th class="text-end">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for(gallery of galleries; track gallery._id){
+
+    <tr>
+      <td>{{ gallery.title }}</td>
+      <td>{{ gallery.date | date:'mediumDate' }}</td>
+
+      <!-- Images -->
+      <td>
+        @for(image of gallery.images; track $index){
+          <img
+            [src]="sanitizerUrl(image)"
+            width="50"
+            height="50"
+            class="img-thumbnail me-2"
+          />
+        }
+      </td>
+
+      <!-- ACTIONS -->
+      <td class="text-end">
+
+        <!-- EDIT -->
+        <i
+          class="fa fa-pencil text-primary me-3"
+          style="cursor:pointer"
+          (click)="editGallery(gallery)"
+          data-bs-toggle="modal"
+          data-bs-target="#myModal"
+        ></i>
+
+        <!-- DELETE -->
+        <i
+          class="fa fa-trash text-danger"
+          style="cursor:pointer"
+          (click)="deleteGallery(gallery)"
+        ></i>
+
+      </td>
+    </tr>
+
+    }
+  </tbody>
+</table>
+
+<!-- ===================== -->
+<!-- MODAL -->
+<!-- ===================== -->
+<div class="modal fade" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">
+          {{ editId ? 'Edit Gallery Event' : 'Add Gallery Event' }}
+        </h4>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <form [formGroup]="selectedGallery">
+
+          <!-- TITLE -->
+          <div class="mb-3">
+            <label class="form-label">
+              Event Title <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="title"
+              placeholder="Enter event title"
+            />
+          </div>
+
+          <!-- DATE -->
+          <div class="mb-3">
+            <label class="form-label">
+              Event Date <span class="text-danger">*</span>
+            </label>
+            <input
+              type="date"
+              class="form-control"
+              formControlName="date"
+            />
+          </div>
+
+          <!-- IMAGES -->
+          <div class="mb-3">
+            <label class="form-label">
+              Image URLs (comma-separated)
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="images"
+              placeholder="https://img1.jpg, https://img2.jpg"
+            />
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          (click)="onSubmit()"
+          [disabled]="selectedGallery.invalid"
+          data-bs-dismiss="modal"
+        >
+          {{ editId ? 'Update' : 'Submit' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
