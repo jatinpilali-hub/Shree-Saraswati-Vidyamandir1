@@ -1,47 +1,41 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
   templateUrl: './signup.html',
   styleUrls: ['./signup.scss']
 })
 export class SignupComponent {
 
-  name: string = '';
-  email: string = '';
-  password: string = '';
+  signupForm: FormGroup;
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private fb: FormBuilder, private http: HttpClient, private router: Router) {
+    this.signupForm = this.fb.group({
+      name:     ['', Validators.required],
+      email:    ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    });
+  }
 
   signup() {
+    if (this.signupForm.invalid) return;
 
-    if (!this.name || !this.email || !this.password) {
-      alert('All fields are required');
-      return;
-    }
-
-    const body = {
-      name: this.name,
-      email: this.email,
-      password: this.password
-    };
-
-    this.http.post(`${environment.apiUrl}/auth/signup`, body)
+    this.http.post(`${environment.apiUrl}/auth/signup`, this.signupForm.value)
       .subscribe({
-        next: (res: any) => {
-          alert('Signup Successful ✅');
+        next: () => {
+          alert('Signup Successful');
           this.router.navigate(['/login']);
         },
         error: (err) => {
           console.error(err);
-          alert('Signup Failed ❌');
+          alert('Signup Failed');
         }
       });
   }

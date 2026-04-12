@@ -1,89 +1,83 @@
-<nav class="navbar navbar-expand-sm navbar-dark background">
-  <div class="container">
+<nav class="navbar navbar-expand-lg navbar-dark nav-bg">
+  <div class="container-fluid px-4">
 
     <!-- Brand -->
-    <a class="navbar-brand" routerLink="/">
-      <h4 class="mb-0">Shree Saraswati Vidyamandir</h4>
+    <a class="navbar-brand fw-bold" routerLink="/">
+      Shree Saraswati Vidyamandir
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarContent"
+      aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarContent">
-      <ul class="navbar-nav ms-auto align-items-center">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
 
-        <!-- Always Visible -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/">Home</a>
+          <a class="nav-link" routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}">Home</a>
         </li>
 
-        <!-- Dashboard ALWAYS Visible -->
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/dashboard">Dashboard</a>
-        </li>
-
-        <!-- Protected Pages (Only when logged in) -->
         @if (isLoggedIn()) {
 
+          @if (isAdmin()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+            </li>
+          }
+
           <li class="nav-item">
-            <a class="nav-link" routerLink="/admission">Admission</a>
+            <a class="nav-link" routerLink="/admission" routerLinkActive="active-link">Admission</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/notices">Notices</a>
+            <a class="nav-link" routerLink="/notices" routerLinkActive="active-link">Notices</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/events">Events</a>
+            <a class="nav-link" routerLink="/events" routerLinkActive="active-link">Events</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/gallery">Gallery</a>
+            <a class="nav-link" routerLink="/gallery" routerLinkActive="active-link">Gallery</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/teachers">Teachers</a>
+            <a class="nav-link" routerLink="/teachers" routerLinkActive="active-link">Teachers</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/contact-us">Contact</a>
+            <a class="nav-link" routerLink="/contact-us" routerLinkActive="active-link">Contact</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/about-us">About</a>
+            <a class="nav-link" routerLink="/about-us" routerLinkActive="active-link">About</a>
+          </li>
+
+          <li class="nav-item">
+            <button class="btn btn-outline-danger btn-sm ms-lg-2" (click)="logOut()">Logout</button>
           </li>
 
         }
 
-        <!-- Public Legal Pages (Always Visible) -->
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/privacy-policy">Privacy Policy</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/disclaimer">Disclaimer</a>
-        </li>
-
-        <!-- Auth Buttons -->
         @if (!isLoggedIn()) {
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/login">Login</a>
+            <a class="nav-link" routerLink="/privacy-policy" routerLinkActive="active-link">Privacy Policy</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/signup">Signup</a>
+            <a class="nav-link" routerLink="/disclaimer" routerLinkActive="active-link">Disclaimer</a>
           </li>
 
-        }
-
-        @if (isLoggedIn()) {
+          <li class="nav-item">
+            <a class="btn btn-outline-light btn-sm ms-lg-2" routerLink="/login">Login</a>
+          </li>
 
           <li class="nav-item">
-            <a class="nav-link text-danger" style="cursor:pointer;" (click)="logOut()">
-              Logout
-            </a>
+            <a class="btn btn-light btn-sm ms-lg-1 text-dark" routerLink="/signup">Signup</a>
           </li>
 
         }

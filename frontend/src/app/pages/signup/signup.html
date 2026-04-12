@@ -1,50 +1,70 @@
-<div class="container mt-5" style="max-width: 400px;">
-  <div class="card shadow p-4">
+<div class="container">
+  <div class="row justify-content-center mt-5 mb-5">
+    <div class="col-sm-4"></div>
+    <div class="col-sm-4 border border-2 rounded p-4 bg-light">
+      <form [formGroup]="signupForm" (ngSubmit)="signup()">
 
-    <h3 class="text-center mb-4">Signup</h3>
+        <!-- Name input -->
+        <div class="form-outline mb-4">
+          <label class="form-label" for="signupName">Full Name <span class="text-danger">*</span></label>
+          <input
+            formControlName="name"
+            type="text"
+            id="signupName"
+            class="form-control"
+            placeholder="Enter your full name"
+          />
+          <div class="text-danger" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+            Name is required.
+          </div>
+        </div>
 
-    <form (ngSubmit)="signup()">
+        <!-- Email input -->
+        <div class="form-outline mb-4">
+          <label class="form-label" for="signupEmail">Email address <span class="text-danger">*</span></label>
+          <input
+            formControlName="email"
+            type="email"
+            id="signupEmail"
+            class="form-control"
+            placeholder="Enter your email"
+          />
+          <div class="text-danger" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+            Please enter a valid email address.
+          </div>
+        </div>
 
-      <div class="mb-3">
-        <label class="form-label">Name</label>
-        <input 
-          type="text" 
-          class="form-control"
-          [(ngModel)]="name"
-          name="name"
-          required>
-      </div>
+        <!-- Password input -->
+        <div class="form-outline mb-4">
+          <label class="form-label" for="signupPassword">Password <span class="text-danger">*</span></label>
+          <input
+            formControlName="password"
+            type="password"
+            id="signupPassword"
+            class="form-control"
+            placeholder="Enter your password"
+          />
+          <div class="text-danger" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+            Password must be at least 6 characters.
+          </div>
+        </div>
 
-      <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input 
-          type="email" 
-          class="form-control"
-          [(ngModel)]="email"
-          name="email"
-          required>
-      </div>
+        <!-- Submit button -->
+        <button
+          type="submit"
+          [disabled]="signupForm.invalid"
+          class="btn btn-primary btn-block background mb-4"
+        >
+          Sign up
+        </button>
 
-      <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input 
-          type="password" 
-          class="form-control"
-          [(ngModel)]="password"
-          name="password"
-          required>
-      </div>
+        <div class="text-center">
+          Already have an account?
+          <a routerLink="/login">Login</a>
+        </div>
 
-      <button type="submit" class="btn btn-primary w-100">
-        Signup
-      </button>
-
-      <div class="text-center mt-3">
-        Already have an account?
-        <a routerLink="/login">Login</a>
-      </div>
-
-    </form>
-
+      </form>
+    </div>
+    <div class="col-sm-4"></div>
   </div>
 </div>

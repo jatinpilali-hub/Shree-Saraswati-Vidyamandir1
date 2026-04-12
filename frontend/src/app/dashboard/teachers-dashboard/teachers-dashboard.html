@@ -18,6 +18,7 @@
 <table class="table table-bordered table-hover">
   <thead class="table-dark">
     <tr>
+      <th>Sr.No</th>
       <th>Teacher Name</th>
       <th>Subject</th>
       <th>Designation</th>
@@ -28,7 +29,8 @@
   </thead>
 
   <tbody>
-    <tr *ngFor="let teacher of teachers">
+    <tr *ngFor="let teacher of teachers; let i = index">
+      <td>{{ i + 1 }}</td>
       <td>{{ teacher.name }}</td>
       <td>{{ teacher.subject }}</td>
       <td>{{ teacher.designation }}</td>

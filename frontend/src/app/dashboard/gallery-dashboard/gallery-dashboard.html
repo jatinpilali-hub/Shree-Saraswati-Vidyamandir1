@@ -19,6 +19,7 @@
 <table class="table table-bordered table-striped">
   <thead class="table-dark">
     <tr>
+      <th>Sr.No</th>
       <th>Title</th>
       <th>Event Date</th>
       <th>Photos</th>
@@ -27,9 +28,10 @@
   </thead>
 
   <tbody>
-    @for(gallery of galleries; track gallery._id){
+    @for(gallery of galleries; track gallery._id; let i = $index){
 
     <tr>
+      <td>{{ i + 1 }}</td>
       <td>{{ gallery.title }}</td>
       <td>{{ gallery.date | date:'mediumDate' }}</td>
 

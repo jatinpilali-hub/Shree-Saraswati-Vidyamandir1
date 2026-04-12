@@ -18,6 +18,10 @@ export class Header {
     return this.authService.isLoggedIn();
   }
 
+  isAdmin(): boolean {
+    return localStorage.getItem('role') === 'admin';
+  }
+
   logOut(): void {
     this.authService.logOut();
   }

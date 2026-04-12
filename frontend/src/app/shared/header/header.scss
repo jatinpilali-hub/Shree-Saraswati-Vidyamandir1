@@ -1,0 +1,42 @@
+.nav-bg {
+  background-color: #1a237e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem !important;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #ffd54f !important;
+  }
+}
+
+.active-link {
+  color: #ffd54f !important;
+  font-weight: 600;
+}
+
+// Mobile menu spacing
+@media (max-width: 991px) {
+  .navbar-nav {
+    padding: 0.5rem 0;
+    gap: 0 !important;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0 !important;
+  }
+
+  .btn {
+    margin: 0.4rem 0;
+    width: fit-content;
+  }
+}
