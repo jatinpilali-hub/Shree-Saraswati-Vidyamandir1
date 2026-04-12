@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Api } from '../../services/api';
 import { CommonModule } from '@angular/common';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-gallery',
@@ -10,31 +10,34 @@ import { DomSanitizer } from '@angular/platform-browser';
   styleUrl: './gallery.scss',
 })
 export class Gallery {
-  galleries:any = [];
-      constructor(private apiService: Api, private sanitizer:DomSanitizer){}
-      ngOnInit(){
-        this.getGalleries();
-         window.scrollTo(0,0);
-      }
-      sanitizerUrl(url:string){
-        return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-      }
-      getGalleries(){
-        this.apiService.getGallery().subscribe({
-          next:(response: any)=>{
-            if(response && response['status'] === 'Y'){
-              response.data.map((obj:any)=>{
-                obj['images'] = obj.imagesUrl.split(',');
-              })
-              this.galleries = response.data;
-              console.log(this.galleries);
-            }
-          },
-           error(error:any){
-            console.error(error);
-          },
-          
-        });
-    
-      }
+  galleries: any[] = [];
+
+  constructor(private apiService: Api, private sanitizer: DomSanitizer) {}
+
+  ngOnInit() {
+    this.getGalleries();
+    window.scrollTo(0, 0);
+  }
+
+  getGalleries() {
+    this.apiService.getGallery().subscribe({
+      next: (response: any) => {
+        if (response && response['status'] === 'Y') {
+          this.galleries = response.data.map((obj: any) => ({
+            ...obj,
+            safeImage: this.getSafeUrl(obj.imagesUrl)
+          }));
+        }
+      },
+      error: (err) => console.error(err),
+    });
+  }
+
+  getSafeUrl(url: string): SafeUrl {
+    if (!url) return '';
+    if (url.startsWith('data:')) {
+      return this.sanitizer.bypassSecurityTrustUrl(url);
+    }
+    return url;
+  }
 }

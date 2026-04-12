@@ -1,0 +1,323 @@
+================================================================
+     50 VIVA / INTERVIEW QUESTIONS
+     BACKEND + FRONTEND CONNECTION
+     Shree Saraswati Vidyamandir Project
+================================================================
+
+----------------------------------------------------------------
+SECTION A: NODE.JS & EXPRESS.JS (Backend) - Q1 to Q15
+----------------------------------------------------------------
+
+Q1. What is Node.js?
+ANS: Node.js is a JavaScript runtime built on Chrome's V8 engine.
+     It allows us to run JavaScript on the server side (backend).
+     It is fast, lightweight, and non-blocking (asynchronous).
+
+Q2. What is Express.js?
+ANS: Express.js is a web framework for Node.js. It makes it easy
+     to create APIs, handle routes, and manage HTTP requests and
+     responses. We used Express.js v5 in our project.
+
+Q3. What is the purpose of index.js in your backend?
+ANS: index.js is the entry point of the backend. It:
+     - Creates the Express app
+     - Connects to MongoDB
+     - Registers all middleware (cors, morgan, express.json)
+     - Registers all routes (/api/teacher, /api/event, etc.)
+     - Starts the server on a PORT
+
+Q4. What is middleware in Express.js?
+ANS: Middleware is a function that runs between the request and
+     response. Examples in our project:
+     - morgan()       → logs every HTTP request
+     - cors()         → allows Angular to call the API
+     - express.json() → parses JSON request body
+     - authenticateJWT → verifies JWT token
+
+Q5. What is CORS and why did you use it?
+ANS: CORS = Cross-Origin Resource Sharing. Angular runs on
+     port 4200 and backend runs on port 3000. Without CORS,
+     the browser blocks requests between different ports.
+     We used the cors() middleware to allow this.
+
+Q6. What is dotenv and why is it used?
+ANS: dotenv is a package that reads the .env file and loads
+     variables like PORT, MONGO_URL, JWT_SECRET into
+     process.env. This keeps sensitive data out of the code.
+
+Q7. What is nodemon?
+ANS: Nodemon is a development tool that automatically restarts
+     the Node.js server whenever we save a file. We don't need
+     to manually stop and start the server every time.
+
+Q8. What is morgan?
+ANS: Morgan is an HTTP request logger middleware for Node.js.
+     It logs every request (method, URL, status, time) in the
+     terminal. We used morgan("dev") mode.
+
+Q9. What is the MVC pattern in your backend?
+ANS: MVC = Model, View, Controller.
+     - Model      : Mongoose schemas (data structure in MongoDB)
+     - View       : JSON responses returned by the API
+     - Controller : Business logic (controllers folder)
+     - Routes connect the URL to the correct controller
+
+Q10. What is the difference between GET, POST, PUT, DELETE?
+ANS: GET    → Read/fetch data (no body)
+     POST   → Create new data (sends body)
+     PUT    → Update existing data (sends body + ID)
+     DELETE → Delete data (sends ID in URL params)
+
+Q11. What is req.body, req.params, req.headers?
+ANS: req.body   → Data sent in the request body (POST/PUT)
+     req.params → URL parameters like /teacher/:id → req.params.id
+     req.headers → HTTP headers like Authorization token
+
+Q12. What is async/await in Node.js?
+ANS: async/await is used to handle asynchronous operations like
+     database queries without blocking the server. We used it
+     in all controllers:
+     exports.getTeachers = async (req, res) => {
+       const teachers = await Teacher.find();
+     }
+
+Q13. What is try/catch in your controllers?
+ANS: try/catch handles errors. If the database operation fails,
+     the catch block returns a 500 Internal Server Error response
+     instead of crashing the server.
+
+Q14. What HTTP status codes did you use?
+ANS: 200 → Success (GET, PUT, DELETE)
+     201 → Created (POST - new data saved)
+     400 → Bad Request (validation failed)
+     401 → Unauthorized (no token)
+     404 → Not Found
+     500 → Internal Server Error
+
+Q15. What is the purpose of process.exit(1) in db.js?
+ANS: If MongoDB connection fails, process.exit(1) stops the
+     server immediately. There is no point running the server
+     if the database is not connected.
+
+----------------------------------------------------------------
+SECTION B: MONGODB & MONGOOSE - Q16 to Q25
+----------------------------------------------------------------
+
+Q16. What is MongoDB?
+ANS: MongoDB is a NoSQL database that stores data in JSON-like
+     documents (called BSON). Unlike SQL, it has no fixed table
+     structure. Each record is a document inside a collection.
+
+Q17. What is Mongoose?
+ANS: Mongoose is an ODM (Object Data Modeling) library for
+     MongoDB and Node.js. It lets us define schemas (structure)
+     for our data and provides methods like .find(), .save(),
+     .findByIdAndUpdate(), .findByIdAndDelete().
+
+Q18. How many collections does your project have?
+ANS: 6 collections:
+     1. users      2. teachers    3. events
+     4. galleries  5. notices     6. contacts
+
+Q19. What is a Mongoose Schema?
+ANS: A schema defines the structure of documents in a collection.
+     It specifies field names, data types, and validation rules.
+     Example: name: { type: String, required: true }
+
+Q20. What does timestamps: true do in Mongoose?
+ANS: It automatically adds two fields to every document:
+     - createdAt → when the document was created
+     - updatedAt → when the document was last updated
+
+Q21. What is the difference between save() and findByIdAndUpdate()?
+ANS: save()              → used to save a new document
+     findByIdAndUpdate() → used to update an existing document
+     by its _id. We pass { new: true } to return the updated doc.
+
+Q22. What is { new: true, runValidators: true } in update?
+ANS: new: true          → returns the updated document
+     runValidators: true → runs schema validation on update too
+
+Q23. What is findByIdAndDelete()?
+ANS: It finds a document by its MongoDB _id and deletes it.
+     Returns the deleted document or null if not found.
+
+Q24. What is unique: true in the User schema?
+ANS: unique: true on the email field ensures no two users can
+     register with the same email address. MongoDB creates a
+     unique index on that field.
+
+Q25. What is MongoDB Atlas?
+ANS: MongoDB Atlas is a cloud-hosted MongoDB service. Instead
+     of running MongoDB locally, we connect to Atlas using a
+     connection string (MONGO_URL) stored in the .env file.
+
+----------------------------------------------------------------
+SECTION C: JWT & AUTHENTICATION - Q26 to Q35
+----------------------------------------------------------------
+
+Q26. What is JWT?
+ANS: JWT = JSON Web Token. It is a secure way to transmit
+     information between client and server. It has 3 parts:
+     Header.Payload.Signature
+     Example: eyJhbGci... (long encoded string)
+
+Q27. How does JWT work in your project?
+ANS: 1. Admin logs in with email + password
+     2. Backend verifies credentials
+     3. Backend creates a JWT token using jwt.sign()
+     4. Token sent to Angular frontend
+     5. Angular saves token in localStorage
+     6. Every API request sends token in Authorization header
+     7. Backend middleware verifies token using jwt.verify()
+
+Q28. What is jwt.sign()?
+ANS: jwt.sign(payload, secret, options) creates a JWT token.
+     payload = { userId, email, name }
+     secret  = process.env.JWT_SECRET
+     options = { expiresIn: "1h" }
+
+Q29. What is jwt.verify()?
+ANS: jwt.verify(token, secret) checks if the token is valid
+     and not expired. If valid, returns the decoded payload.
+     If invalid, throws an error.
+
+Q30. What is bcryptjs and why is it used?
+ANS: bcryptjs is used to hash passwords before storing them
+     in MongoDB. Plain text passwords are never stored.
+     bcrypt.hash(password, 10) → creates a secure hash
+     bcrypt.compare(password, hash) → checks if they match
+
+Q31. What are salt rounds in bcrypt?
+ANS: Salt rounds (10 in our project) determine how many times
+     the hashing algorithm runs. More rounds = more secure
+     but slower. 10 is the standard recommended value.
+
+Q32. What is the Authorization header?
+ANS: It is an HTTP header sent with every protected API request:
+     Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6...
+     The backend middleware reads this header to verify the token.
+
+Q33. What happens if the JWT token expires?
+ANS: jwt.verify() throws a TokenExpiredError. Our middleware
+     catches this and returns 400 "invalid token". The user
+     must login again to get a new token.
+
+Q34. What is the difference between authentication and authorization?
+ANS: Authentication → Who are you? (Login - verify identity)
+     Authorization  → What can you do? (Role check - admin/user)
+     In our project, we check role = 'admin' for dashboard access.
+
+Q35. Where is the JWT token stored in the frontend?
+ANS: In localStorage using:
+     localStorage.setItem('token', response.token)
+     It is retrieved using:
+     localStorage.getItem('token')
+
+----------------------------------------------------------------
+SECTION D: FRONTEND-BACKEND CONNECTION - Q36 to Q50
+----------------------------------------------------------------
+
+Q36. How does Angular connect to the backend?
+ANS: Angular uses HttpClient to make HTTP requests to the
+     Express backend API. The API URL is stored in:
+     environment.ts → apiUrl: 'http://localhost:3000/api'
+     All API calls go through the Api service (api.ts).
+
+Q37. What is HttpClient in Angular?
+ANS: HttpClient is Angular's built-in service for making
+     HTTP requests (GET, POST, PUT, DELETE) to a backend API.
+     It returns Observables which we subscribe to.
+
+Q38. What is an Observable in Angular?
+ANS: An Observable is like a stream of data. When we call
+     http.get(), it returns an Observable. We use .subscribe()
+     to listen for the response:
+     this.http.get(url).subscribe({
+       next: (res) => { ... },
+       error: (err) => { ... }
+     });
+
+Q39. What is the Api service (api.ts) in your project?
+ANS: api.ts is a central service that contains all HTTP methods
+     for every feature: getTeachers(), addTeacher(),
+     updateTeacher(), deleteTeacher(), getEvents(), etc.
+     All dashboard components use this single service.
+
+Q40. What is the Auth service (auth.ts) in your project?
+ANS: auth.ts handles login, logout, and token management:
+     - login()      → POST /api/auth/login
+     - logOut()     → removes token from localStorage
+     - isLoggedIn() → checks if token exists
+     - getToken()   → returns token from localStorage
+
+Q41. What is an HTTP Interceptor in Angular?
+ANS: An interceptor automatically runs before every HTTP request.
+     Our authInterceptor reads the JWT token from localStorage
+     and adds it to the Authorization header of every request.
+     This means we don't manually add the token in each API call.
+
+Q42. How is the interceptor registered in Angular?
+ANS: In app.config.ts:
+     provideHttpClient(withInterceptors([authInterceptor]))
+     This registers it globally for the entire application.
+
+Q43. What is an Auth Guard in Angular?
+ANS: An Auth Guard (CanActivateFn) runs before a route is
+     accessed. It checks if the user is logged in. If not,
+     it redirects to /login. For /dashboard, it also checks
+     if role = 'admin'.
+
+Q44. What is routerLink in Angular?
+ANS: routerLink is an Angular directive used instead of href
+     for navigation. It uses Angular Router for client-side
+     navigation without page reload:
+     <a routerLink="/dashboard">Dashboard</a>
+
+Q45. What is the environment.ts file used for?
+ANS: It stores the API base URL:
+     apiUrl: 'http://localhost:3000/api'
+     All API calls use this variable. To deploy to production,
+     we only change this one file.
+
+Q46. What is localStorage in the browser?
+ANS: localStorage is browser storage that persists data even
+     after the page is refreshed. We store:
+     - token → JWT token for authentication
+     - role  → 'admin' or 'user' for authorization
+
+Q47. What is the difference between template-driven and
+     reactive forms in Angular?
+ANS: Template-driven → uses ngModel in HTML (simpler)
+     Reactive Forms  → uses FormBuilder in TypeScript (more control)
+     We used Reactive Forms in Login and Signup for validation.
+
+Q48. What is FormBuilder in Angular?
+ANS: FormBuilder creates a FormGroup with form controls and
+     validators. Example in login.ts:
+     this.loginForm = this.fb.group({
+       email:    ['', [Validators.required, Validators.email]],
+       password: ['', Validators.required]
+     });
+
+Q49. What is DomSanitizer in Angular and why did you use it?
+ANS: DomSanitizer is used to mark URLs as safe for Angular's
+     security system. We used it for Base64 image URLs:
+     this.sanitizer.bypassSecurityTrustUrl(base64String)
+     Without this, Angular blocks data: URLs in <img> tags.
+
+Q50. What happens step by step when admin adds a teacher?
+ANS: 1. Admin fills the Add Teacher form in dashboard
+     2. Selects an image → FileReader converts to Base64
+     3. Clicks "Add Teacher" → saveTeacher() called
+     4. api.addTeacher(data) sends POST /api/teacher
+     5. authInterceptor adds JWT token to request header
+     6. Backend auth.middleware.js verifies the token
+     7. createTeacher controller validates all fields
+     8. new Teacher({...}).save() stores in MongoDB
+     9. Returns { status: "Y", message: "add Teacher successfully" }
+     10. Angular shows alert → loadTeachers() reloads the list
+
+================================================================
+                    BEST OF LUCK !!
+================================================================

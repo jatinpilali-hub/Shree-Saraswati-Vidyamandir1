@@ -73,6 +73,20 @@ export class TeachersDashboard implements OnInit {
   }
 
   // =========================
+  // IMAGE UPLOAD → BASE64
+  // =========================
+  onImageSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.selectedTeacher.image = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // =========================
   // SAVE
   // =========================
   saveTeacher() {

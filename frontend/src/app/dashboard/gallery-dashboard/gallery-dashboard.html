@@ -37,14 +37,14 @@
 
       <!-- Images -->
       <td>
-        @for(image of gallery.images; track $index){
-          <img
-            [src]="sanitizerUrl(image)"
-            width="50"
-            height="50"
-            class="img-thumbnail me-2"
-          />
-        }
+        <img
+          *ngIf="gallery.safeImage"
+          [src]="gallery.safeImage"
+          width="60"
+          height="60"
+          class="img-thumbnail"
+          style="object-fit:cover;"
+        />
       </td>
 
       <!-- ACTIONS -->
@@ -122,18 +122,23 @@
             />
           </div>
 
-          <!-- IMAGES -->
+          <!-- IMAGE UPLOAD -->
           <div class="mb-3">
             <label class="form-label">
-              Image URLs (comma-separated)
-              <span class="text-danger">*</span>
+              Upload Image <span class="text-danger">*</span>
             </label>
             <input
-              type="text"
+              type="file"
               class="form-control"
-              formControlName="images"
-              placeholder="https://img1.jpg, https://img2.jpg"
+              accept="image/*"
+              (change)="onImageSelected($event)"
             />
+            <small class="text-muted">Select an image from your computer</small>
+          </div>
+
+          <!-- IMAGE PREVIEW -->
+          <div class="mb-3 text-center" *ngIf="imagePreview">
+            <img [src]="imagePreview" class="img-thumbnail" style="max-height:150px; object-fit:cover;" />
           </div>
 
         </form>

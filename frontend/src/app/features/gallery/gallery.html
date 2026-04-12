@@ -5,26 +5,23 @@
     showcasing our students' achievements, events, and the spirit of our community.
   </p>
   <div class="row g-4">
-    <!-- Gallery Item 1 -->
-     @for(gallery of galleries; track gallery._id){
-      @for(image of gallery.images; track $index){
+    @for(gallery of galleries; track gallery._id){
     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
       <div class="card shadow-lg h-100 border-0">
         <div class="ratio ratio-4x3">
           <img
-            [src]="sanitizerUrl(image)"
+            [src]="gallery.safeImage"
             class="img-fluid rounded-top object-fit-cover"
-            alt="Annual Day"
+            [alt]="gallery.title"
           />
         </div>
         <div class="card-body text-center">
-          <h6 class="card-title mb-1">{{gallery.title}}</h6>
-          <p class="card-text small text-muted">{{gallery.date | date}}</p>
+          <h6 class="card-title mb-1">{{ gallery.title }}</h6>
+          <p class="card-text small text-muted">{{ gallery.date | date }}</p>
         </div>
       </div>
     </div>
-  }
-  }
+    }
     <!-- Add more gallery items as needed -->
   </div>
   <div class="container mt-4">

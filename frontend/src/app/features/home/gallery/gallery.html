@@ -15,9 +15,9 @@
       <div class="card shadow-lg h-100 border-0">
         <div class="ratio ratio-4x3">
           <img
-            [src]="gallery.imagesUrl.split(',')[0]"
+            [src]="gallery.safeImage"
             class="img-fluid rounded-top object-fit-cover"
-            alt="{{ gallery.title }}"
+            [alt]="gallery.title"
           />
         </div>
         <div class="card-body text-center">

@@ -142,14 +142,14 @@
                 />
               </div>
 
-              <div class="mb-3">
-                <label class="form-label">Profile Picture (URL or Base64)</label>
+              <!-- IMAGE UPLOAD -->
+              <div class="mb-3" *ngIf="!isView">
+                <label class="form-label">Profile Picture</label>
                 <input
-                  type="text"
+                  type="file"
                   class="form-control"
-                  [(ngModel)]="selectedTeacher.image"
-                  name="image"
-                  [readonly]="isView"
+                  accept="image/*"
+                  (change)="onImageSelected($event)"
                 />
               </div>
 
@@ -159,6 +159,8 @@
                   [src]="selectedTeacher.image"
                   class="img-thumbnail"
                   width="150"
+                  height="150"
+                  style="object-fit:cover;"
                 />
               </div>
 

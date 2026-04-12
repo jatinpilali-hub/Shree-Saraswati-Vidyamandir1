@@ -1,0 +1,41 @@
+.footer-bg {
+  background-color: #1a237e;
+}
+
+.logo-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.footer-links {
+  li {
+    margin-bottom: 0.5rem;
+
+    a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #ffd54f;
+      }
+    }
+  }
+}
+
+.copyright-bar {
+  background-color: rgba(0, 0, 0, 0.25);
+}

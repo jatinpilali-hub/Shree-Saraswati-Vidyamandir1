@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Api } from '../../services/api';
 import { CommonModule } from '@angular/common';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -14,8 +14,9 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 export class GalleryDashboard implements OnInit {
 
   galleries: any[] = [];
-  selectedGallery!: FormGroup;   // ✅ Declare only
+  selectedGallery!: FormGroup;
   editId: string | null = null;
+  imagePreview: SafeUrl | null = null;
 
   constructor(
     private apiService: Api,
@@ -23,16 +24,30 @@ export class GalleryDashboard implements OnInit {
     private fb: FormBuilder
   ) {}
 
-  // ✅ Initialize here
   ngOnInit() {
-
     this.selectedGallery = this.fb.group({
-      title: ['', Validators.required],
-      date: ['', Validators.required],
+      title:  ['', Validators.required],
+      date:   ['', Validators.required],
       images: ['', Validators.required],
     });
-
     this.onLoad();
+  }
+
+  // ======================
+  // IMAGE FILE → BASE64
+  // ======================
+  onImageSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = reader.result as string;
+      // sanitize immediately so preview works
+      this.imagePreview = this.sanitizer.bypassSecurityTrustUrl(base64);
+      this.selectedGallery.patchValue({ images: base64 });
+    };
+    reader.readAsDataURL(file);
   }
 
   // ======================
@@ -42,10 +57,14 @@ export class GalleryDashboard implements OnInit {
     this.apiService.getGallery().subscribe({
       next: (response: any) => {
         if (response && response.status === 'Y') {
-          response.data.forEach((obj: any) => {
-            obj.images = obj.imagesUrl.split(',');
+          this.galleries = response.data.map((obj: any) => {
+            const rawUrl = obj.imagesUrl || '';
+            // sanitize each image URL/Base64 at load time
+            const safeUrl = rawUrl.startsWith('data:')
+              ? this.sanitizer.bypassSecurityTrustUrl(rawUrl)
+              : rawUrl;
+            return { ...obj, safeImage: safeUrl };
           });
-          this.galleries = response.data;
         }
       },
       error: (err) => console.error(err),
@@ -56,12 +75,11 @@ export class GalleryDashboard implements OnInit {
   // ADD / UPDATE
   // ======================
   onSubmit() {
-
     if (this.selectedGallery.invalid) return;
 
     const formData = {
-      title: this.selectedGallery.value.title,
-      date: this.selectedGallery.value.date,
+      title:     this.selectedGallery.value.title,
+      date:      this.selectedGallery.value.date,
       imagesUrl: this.selectedGallery.value.images
     };
 
@@ -69,7 +87,7 @@ export class GalleryDashboard implements OnInit {
       this.apiService.updateGallery(this.editId, formData).subscribe({
         next: (res: any) => {
           if (res.status === 'Y') {
-            alert("Gallery Updated Successfully");
+            alert('Gallery Updated Successfully');
             this.resetForm();
             this.onLoad();
           }
@@ -79,7 +97,7 @@ export class GalleryDashboard implements OnInit {
       this.apiService.addGallery(formData).subscribe({
         next: (res: any) => {
           if (res.status === 'Y') {
-            alert("Gallery Added Successfully");
+            alert('Gallery Added Successfully');
             this.resetForm();
             this.onLoad();
           }
@@ -93,10 +111,10 @@ export class GalleryDashboard implements OnInit {
   // ======================
   editGallery(gallery: any) {
     this.editId = gallery._id;
-
+    this.imagePreview = gallery.safeImage || null;
     this.selectedGallery.patchValue({
-      title: gallery.title,
-      date: gallery.date,
+      title:  gallery.title,
+      date:   gallery.date,
       images: gallery.imagesUrl
     });
   }
@@ -105,12 +123,11 @@ export class GalleryDashboard implements OnInit {
   // DELETE
   // ======================
   deleteGallery(gallery: any) {
-    if (!confirm("Delete this gallery?")) return;
-
+    if (!confirm('Delete this gallery?')) return;
     this.apiService.deleteGallery(gallery._id).subscribe({
       next: (res: any) => {
         if (res.status === 'Y') {
-          alert("Deleted Successfully");
+          alert('Deleted Successfully');
           this.onLoad();
         }
       }
@@ -120,9 +137,6 @@ export class GalleryDashboard implements OnInit {
   resetForm() {
     this.selectedGallery.reset();
     this.editId = null;
-  }
-
-  sanitizerUrl(url: string) {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    this.imagePreview = null;
   }
 }

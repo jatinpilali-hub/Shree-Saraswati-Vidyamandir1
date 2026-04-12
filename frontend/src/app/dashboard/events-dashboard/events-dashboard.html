@@ -21,7 +21,6 @@
       
       <th>Location</th>
       <th>Description</th>
-      <th>Published Date</th>
       <th class="text-end">Actions</th>
     </tr>
   </thead>
@@ -31,11 +30,10 @@
         <td>{{ $index + 1 }}</td>
         <td>{{ event.title }}</td>
         <td>{{ event.shortDescription | slice: 0:20 }}{{ event.shortDescription?.length > 20 ? '...' : '' }}</td>
-        <td>{{ event.date }}</td>
+        <td>{{ event.date | date:'mediumDate' }}</td>
         
         <td>{{ event.location }}</td>
         <td>{{ event.description | slice: 0:30 }}{{ event.description?.length > 30 ? '...' : '' }}</td>
-        <td>{{ event.createdAt | date:'mediumDate' }}</td>
         <td class="text-end">
           <i class="fa fa-eye text-primary me-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#eventModal" (click)="openView(event)"></i>
           <i class="fa fa-pencil text-success me-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#eventModal" (click)="openEdit(event)"></i>

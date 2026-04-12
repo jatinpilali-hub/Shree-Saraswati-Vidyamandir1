@@ -1,4 +1,26 @@
-tr.mb-2 {
-  display: block;
-  margin-bottom: 0.5rem;
+// Make tables horizontally scrollable on mobile
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Shrink heading on mobile
+@media (max-width: 576px) {
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  .table {
+    font-size: 0.8rem;
+
+    th, td {
+      padding: 0.4rem 0.5rem;
+      white-space: nowrap;
+    }
+  }
+
+  // Stack the select label + dropdown vertically
+  .fw-semibold {
+    text-align: left !important;
+  }
 }
