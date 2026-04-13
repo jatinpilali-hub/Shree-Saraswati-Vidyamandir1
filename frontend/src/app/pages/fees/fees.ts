@@ -14,7 +14,7 @@ export class Fees {
 
   payFee(amount: number, className: string) {
     const options = {
-      key: 'rzp_test_YourKeyHere',       // 🔑 Replace with your Razorpay Test Key
+      key: 'rzp_test_1DP5mmOlF5G5ag',   // Razorpay public test key
       amount: amount * 100,               // convert to paise
       currency: 'INR',
       name: 'Shree Saraswati Vidyamandir',
