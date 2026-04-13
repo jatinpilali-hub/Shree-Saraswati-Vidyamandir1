@@ -16,6 +16,8 @@ import { Dashboard } from './dashboard/dashboard';
 import { Login } from './login/login';
 import { SignupComponent } from './pages/signup/signup';
 
+import { Fees } from './pages/fees/fees';
+
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
@@ -36,6 +38,7 @@ export const routes: Routes = [
 
   { path: 'privacy-policy', component: PrivacyPolicy },
   { path: 'disclaimer', component: Disclaimer },
+  { path: 'fees', component: Fees, canActivate: [authGuard] },
 
   // 🔥 Admin Only
   { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },

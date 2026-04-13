@@ -1,0 +1,90 @@
+<div class="container my-5">
+  <h2 class="text-center text-decoration-underline mb-4">Fee Structure & Online Payment</h2>
+  <p class="text-center text-muted mb-4">
+    Pay your school fees securely online using Razorpay — UPI, Net Banking, Credit/Debit Card & Wallets accepted.
+  </p>
+
+  <!-- Fee Structure Table -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-header background fw-bold fs-5">Fee Structure 2025–2026</div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-hover text-center mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Class</th>
+            <th>Admission Fee</th>
+            <th>Tuition Fee (Annual)</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nursery / LKG / UKG</td>
+            <td>₹ 500</td><td>₹ 4,000</td><td class="fw-bold">₹ 4,500</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(4500, 'Nursery/LKG/UKG')">Pay Now</button></td>
+          </tr>
+          <tr>
+            <td>Class 1 – 5</td>
+            <td>₹ 700</td><td>₹ 6,000</td><td class="fw-bold">₹ 6,700</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(6700, 'Class 1-5')">Pay Now</button></td>
+          </tr>
+          <tr>
+            <td>Class 6 – 8</td>
+            <td>₹ 1,000</td><td>₹ 8,000</td><td class="fw-bold">₹ 9,000</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(9000, 'Class 6-8')">Pay Now</button></td>
+          </tr>
+          <tr>
+            <td>Class 9 – 10</td>
+            <td>₹ 1,200</td><td>₹ 10,000</td><td class="fw-bold">₹ 11,200</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(11200, 'Class 9-10')">Pay Now</button></td>
+          </tr>
+          <tr>
+            <td>Class 11 – 12 (Science)</td>
+            <td>₹ 1,500</td><td>₹ 14,000</td><td class="fw-bold">₹ 15,500</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(15500, 'Class 11-12 Science')">Pay Now</button></td>
+          </tr>
+          <tr>
+            <td>Class 11 – 12 (Commerce)</td>
+            <td>₹ 1,500</td><td>₹ 12,000</td><td class="fw-bold">₹ 13,500</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(13500, 'Class 11-12 Commerce')">Pay Now</button></td>
+          </tr>
+          <tr>
+            <td>Class 11 – 12 (Arts)</td>
+            <td>₹ 1,500</td><td>₹ 10,000</td><td class="fw-bold">₹ 11,500</td>
+            <td><button class="btn btn-success btn-sm" (click)="payFee(11500, 'Class 11-12 Arts')">Pay Now</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pay Custom Amount -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-header background fw-bold fs-5">Pay Custom Amount</div>
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Student Name</label>
+          <input type="text" class="form-control" [(ngModel)]="studentName" placeholder="Enter student name" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Amount (₹)</label>
+          <input type="number" class="form-control" [(ngModel)]="customAmount" placeholder="Enter amount" min="1" />
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-primary w-100" (click)="payCustom()">
+            <i class="fa fa-credit-card me-2"></i> Pay ₹ {{ customAmount || 0 }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="alert alert-info">
+    <i class="fa fa-info-circle me-2"></i>
+    After successful payment, you will receive a <strong>Payment ID</strong>. Please save it as proof of payment.
+    For any issues contact: <strong>+91 9878654534</strong>
+  </div>
+</div>

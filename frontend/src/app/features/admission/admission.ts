@@ -79,29 +79,6 @@ export class Admission {
 
     });
   }
-  payFee(): void {
-    const options = {
-      key: 'rzp_test_YourKeyHere',   // 🔑 Replace with your Razorpay Test Key
-      amount: 50000,                  // Amount in paise (50000 = ₹500)
-      currency: 'INR',
-      name: 'Shree Saraswati Vidyamandir',
-      description: 'Admission Fee Payment',
-      image: 'assets/images/logo.jpeg',
-      handler: (response: any) => {
-        alert('Payment Successful! Payment ID: ' + response.razorpay_payment_id);
-      },
-      prefill: {
-        name:  this.admissionForm.get('studentDetails.studentName')?.value || '',
-        email: this.admissionForm.get('father.email')?.value || '',
-        contact: this.admissionForm.get('father.contact')?.value || ''
-      },
-      theme: { color: '#1a237e' }
-    };
-
-    const rzp = new (window as any).Razorpay(options);
-    rzp.open();
-  }
-
   copyAddress(event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;
     const present = this.admissionForm.get('addressDetails.presentAddress');
